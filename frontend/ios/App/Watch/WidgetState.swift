@@ -75,8 +75,8 @@ extension WidgetState {
 /// FIT FREE's mark (assets/logo/opengym-mark.svg): five plain rectangles on a 352 x 174 grid, square
 /// corners. One shape, so it takes the watch face's tint and stays sharp at every complication size.
 struct OpenGymLogo: Shape {
-    /// The brand green (#1677ff): the logo's colour wherever it is not tinted by the face.
-    static let green = Color(red: 22 / 255, green: 119 / 255, blue: 255 / 255)
+    /// The brand green (#e6fb5a): the logo's colour wherever it is not tinted by the face.
+    static let green = Color(red: 230 / 255, green: 251 / 255, blue: 90 / 255)
 
     func path(in rect: CGRect) -> Path {
         let boxes: [(CGFloat, CGFloat, CGFloat, CGFloat)] = [

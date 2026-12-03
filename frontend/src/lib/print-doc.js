@@ -46,7 +46,7 @@ export function probeMarks(probe) {
 // The logo's mark (assets/logo/opengym-mark.svg): five plain rectangles in brand green, beside "open"
 // plus "Gym" in brand green, the light lockup of assets/logo/opengym-logo-light.svg.
 export const LOGO_SVG = '<svg class="logo-mark" viewBox="96 150 320 212" aria-hidden="true">'
-  + '<g fill="#1677ff"><rect x="96" y="150" width="44" height="212"/><rect x="140" y="150" width="96" height="42"/><rect x="140" y="236" width="76" height="42"/><rect x="276" y="150" width="44" height="212"/><rect x="320" y="150" width="96" height="42"/><rect x="320" y="236" width="76" height="42"/></g></svg>'
+  + '<g fill="#e6fb5a"><rect x="96" y="150" width="44" height="212"/><rect x="140" y="150" width="96" height="42"/><rect x="140" y="236" width="76" height="42"/><rect x="276" y="150" width="44" height="212"/><rect x="320" y="150" width="96" height="42"/><rect x="320" y="236" width="76" height="42"/></g></svg>'
 
 // "Page {0} of {1}" in the reader's language, as the content of an @page margin box: the text
 // around the two numbers comes from the translation, the numbers from CSS counters.
@@ -75,7 +75,7 @@ export const PRINT_CSS = `
   :root {
     --ink: #15171c; --ink-2: #3b404b; --muted: #6b7180; --faint: #9aa0ad;
     --rule: #e3e6ec; --rule-soft: #eff1f5; --tint: #f6f7f9;
-    --lime: #1677ff; --lime-ink: #4d7c0f; --lime-soft: #f1f9e1;
+    --lime: #e6fb5a; --lime-ink: #4d7c0f; --lime-soft: #f1f9e1;
   }
   * { box-sizing: border-box; }
   html { color-scheme: light; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
@@ -96,7 +96,7 @@ export const PRINT_CSS = `
   .mast { display: block; border-bottom: 1.5px solid var(--ink); padding-bottom: 9pt; margin-bottom: 14pt; }
   .mast-top { display: flex; align-items: center; justify-content: space-between; gap: 12pt; margin-bottom: 11pt; }
   .brand { display: flex; align-items: center; gap: .2em; font-weight: 700; font-size: 12pt; letter-spacing: -.036em; color: #12151b; white-space: nowrap; direction: ltr; unicode-bidi: isolate; }
-  .brand .g { color: #1677ff; }
+  .brand .g { color: #e6fb5a; }
   .logo-mark { height: 1.07em; width: calc(1.07em * 320 / 212); flex: none; }
   .mast-meta { font-size: 8pt; color: var(--muted); text-align: end; line-height: 1.35; }
   .mast-meta b { color: var(--ink-2); font-weight: 600; }

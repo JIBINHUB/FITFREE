@@ -34,7 +34,7 @@ public class RestTimerService extends Service {
     private String minusLabel = "\u2212 15s";
     private String plusLabel = "+ 15s";
     private String skipLabel = "Skip";
-    private int accent = 0xFF1677ff;
+    private int accent = 0xFFe6fb5a;
     private int ink = 0xFF0C0E12;
     private PowerManager.WakeLock cpu;
     private PowerManager power;

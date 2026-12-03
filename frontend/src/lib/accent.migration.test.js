@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// 1.4.5: the app takes on the logo's green (#1677ff). A profile started from nothing wears it; a
+// 1.4.5: the app takes on the logo's green (#e6fb5a). A profile started from nothing wears it; a
 // profile that already exists keeps exactly the accent it had, whichever way its copy reaches the
 // app: the browser's saved copy, the phone's file mirror, a server pull, a sign-in, a backup, a
 // merge with another device, an older app on the other end. The rule is the one weighIn and
@@ -25,7 +25,7 @@ describe('the two defaults', () => {
   it('a new profile gets the brand green, everything that never picked keeps the old one', () => {
     expect(NEW_ACCENT).toBe('brand')
     expect(DEFAULT_ACCENT).toBe('lime')
-    expect(ACCENTS.brand).toBe('#1677ff')
+    expect(ACCENTS.brand).toBe('#e6fb5a')
     expect(ACCENTS.lime).toBe('#30d158')
     expect(DEF.accent).toBe('lime')
   })
@@ -145,14 +145,14 @@ describe('another account on this device', () => {
 })
 
 describe('the brand green everywhere it is drawn', () => {
-  it('carries white on the brand blue, past the 3:1 large-text bar', () => {
-    expect(accentPair('brand')).toEqual({ accent: '#1677ff', ink: '#ffffff' })
-    expect(contrast('#1677ff', '#ffffff')).toBeGreaterThan(4)
+  it('carries the brand’s near-black, readable well past the 4.5:1 text bar', () => {
+    expect(accentPair('brand')).toEqual({ accent: '#e6fb5a', ink: '#0c0e12' })
+    expect(contrast('#e6fb5a', '#0c0e12')).toBeGreaterThan(12)
   })
   it('goes to the watches as it is, with its ink', () => {
-    expect(watchAccent({ accent: 'brand' })).toEqual({ accent: '#1677ff', onAccent: '#ffffff' })
+    expect(watchAccent({ accent: 'brand' })).toEqual({ accent: '#e6fb5a', onAccent: '#0c0e12' })
     expect(watchAccent({ accent: 'lime' })).toEqual({ accent: '#30d158', onAccent: '#000000' })
-    expect(garminLook(watchAccent({ accent: 'brand' }))).toMatchObject({ accent: '#1677ff', onAccent: '#ffffff' })
+    expect(garminLook(watchAccent({ accent: 'brand' }))).toMatchObject({ accent: '#e6fb5a', onAccent: '#0c0e12' })
   })
   it('the ink of every preset reads at 3:1 (button text, large) or better on its swatch', () => {
     for (const [k, c] of Object.entries(ACCENTS)) expect(contrast(c, ACCENT_INK[k]), k).toBeGreaterThanOrEqual(3)

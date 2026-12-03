@@ -1,28 +1,26 @@
-// The FIT FREE logo: the mark (two F letters made of plain rectangles, 320x212) and the lockup
-// (mark, then "FIT" plus "FREE" in brand green). Never mirrored in RTL.
+// The FIT FREE logo: a lifter drawn from a bar, two curves and a dot, with "Fit Free" beside it.
+// Never mirrored in RTL.
 
-const RECTS = [[96, 150, 44, 212], [140, 150, 96, 42], [140, 236, 76, 42], [276, 150, 44, 212], [320, 150, 96, 42], [320, 236, 76, 42]]
+const SHAPE = <g fill="none" stroke="currentColor" strokeWidth="12">
+  <path d="M10 18H90" /><path d="M24 18C24 66 76 66 76 18" /><path d="M28 112C28 66 72 66 72 112" />
+  <circle cx="50" cy="35" r="9" fill="currentColor" stroke="none" />
+</g>
 
-/** The mark alone, `height` px high (width follows, 352:174). `color` only for a one-colour use. */
-export function BrandMark({ height = 24, color = '#1677ff', className, style }) {
+/** The mark alone, `height` px high (width follows, 80:100). `color` only for a one-colour use. */
+export function BrandMark({ height = 24, color = '#e6fb5a', className, style }) {
   return (
-    <svg className={className} viewBox="96 150 320 212" width={height * 320 / 212} height={height}
-      fill={color} aria-hidden="true" focusable="false" style={{ flex: 'none', ...style }}>
-      {RECTS.map(([x, y, w, h]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} />)}
+    <svg className={className} viewBox="10 12 80 100" width={height * 0.8} height={height}
+      aria-hidden="true" focusable="false" style={{ flex: 'none', color, ...style }}>
+      {SHAPE}
     </svg>
   )
 }
 
-/**
- * The lockup at `size` px type: mark 1.07× the type high, a gap of 0.2×, the mark's middle at
- * 0.36× above the baseline (opengym-logo-dark.svg). "open" follows the theme (index.css .brand-lockup).
- */
+/** The lockup at `size` px type: mark, a gap, "Fit Free". */
 export default function BrandLogo({ size = 34, as: Tag = 'span', className = '', style }) {
   return (
     <Tag className={('brand-lockup ' + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>
-      <svg className="brand-lockup-mark" viewBox="96 150 320 212" aria-hidden="true" focusable="false">
-        {RECTS.map(([x, y, w, h]) => <rect key={x + '-' + y} x={x} y={y} width={w} height={h} />)}
-      </svg>
+      <svg className="brand-lockup-mark" viewBox="10 12 80 100" aria-hidden="true" focusable="false">{SHAPE}</svg>
       <span className="brand-lockup-open">Fit </span><span className="brand-lockup-gym">Free</span>
     </Tag>
   )

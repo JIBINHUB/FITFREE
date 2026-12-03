@@ -37,7 +37,7 @@ export const THEMES = [
     appIcon: 'halloween', appIconTitle: 'Try the Halloween app icon',
   },
   {
-    id: 'christmas', title: 'Christmas', icon: 'gift', tint: 'var(--red)',
+    id: 'christmas', removed: true, title: 'Christmas', icon: 'gift', tint: 'var(--red)',
     from: [12, 1], to: [12, 31], hidden: true,
     colors: 'red', colorsTitle: 'Festive colors', colorsNote: 'A berry red accent while Christmas shows. Your own color comes back after.',
     workoutTitle: 'Also during workouts', workoutNote: 'A few snowflakes behind the cards, a bauble in the header, presents on the finish screen. Never on your sets.',
@@ -56,7 +56,7 @@ const md = d => (d.getMonth() + 1) * 100 + d.getDate()
 /** Whether the theme exists on `now` (local): always, or only inside its window when `hidden`. */
 export function available(theme, now = seasonNow()) {
   const th = typeof theme === 'string' ? byId(theme) : theme
-  if (!th) return false
+  if (!th || th.removed) return false
   return !th.hidden || inSeason(th, now)
 }
 

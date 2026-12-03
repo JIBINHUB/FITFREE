@@ -42,7 +42,7 @@ class OpenGymTileService : TileService() {
 
     companion object {
         private const val RES_VERSION = "1"
-        private const val ACCENT = 0xFF1677ff.toInt()   // the brand's green until the phone has sent its accent
+        private const val ACCENT = 0xFFe6fb5a.toInt()   // the brand's green until the phone has sent its accent
         private const val TEXT = 0xFFFFFFFF.toInt()
         // The quiet grey at 4.5:1 or better on black (the app's design review 1.4.5).
         private const val QUIET = 0xFFA1A1A6.toInt()

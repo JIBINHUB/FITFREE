@@ -13,9 +13,9 @@
 //     touch-spacing), and everything kept inside the round safe area (safe-area-awareness).
 export const C = {
   bg: 0x000000,
-  // The brand's green (#1677ff) and its pressed shade; it is light, so what sits on it is the
+  // The brand's green (#e6fb5a) and its pressed shade; it is light, so what sits on it is the
   // brand's near-black, 12.8:1 (ui-ux-pro-max color-contrast).
-  lime: 0x1677ff,
+  lime: 0xe6fb5a,
   limePress: 0x7aad28,
   onLime: 0x0c0e12,
   tile: 0x1c1c1e,
@@ -27,7 +27,7 @@ export const C = {
   track: 0x222b14,
   // The logo, never the accent (gym-app/assets/logo): the mark and "Gym" in brand green, "open"
   // in the lockup's light ink. The accent above is the UI's (the same green today); the logo stays the brand's.
-  brand: 0x1677ff,
+  brand: 0xe6fb5a,
   brandInk: 0xeef1f6,
 }
 

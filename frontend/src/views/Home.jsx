@@ -39,6 +39,7 @@ import { FastingLine } from '../components/SisterApps.jsx'
 import { ChallengesCard } from '../components/Challenges.jsx'
 import { isOn } from '../lib/modules.js'
 import { Arranged, CustomizeLink } from '../components/PageLayout.jsx'
+import TodayHero from '../components/TodayHero.jsx'
 
 // Home = what to do now + a quick glance. Deep charts & history live in Stats.
 export default function Home() {
@@ -159,6 +160,14 @@ export default function Home() {
       <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
     </div>
     <TrainerNotice />
+
+    <TodayHero
+      title={S.active ? S.active.name : !S.routines.length ? t('Welcome!') : routine ? todayName : t('Rest day')}
+      routines={S.active || !routine ? [] : todayRoutines}
+      facts={[...(on('motivation') ? [t('{0} week streak', streak.current)] : []), tn('{0} workout total', '{0} workouts total', S.workouts.length)]}
+      action={S.active ? t('Resume') : doneToday ? t('Workout done') : !S.routines.length ? t('Load starter plan') : routine ? t('Start workout') : t('Choose a different workout')}
+      onAction={S.active || doneToday || routine ? onToday : !S.routines.length ? starterPlanSheet : startPickerSheet}
+      onTab={nav} />
 
     <div className="card">
       {/* A running programme (lib/programmes.js) wrote this week's plan: where it stands, one tap from its screen. */}

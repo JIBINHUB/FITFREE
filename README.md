@@ -34,7 +34,8 @@ server features (accounts, sync, admin, server-side coach) are not part of it.
 cd frontend && npm ci && VITE_DEMO=1 npm run build && node ../scripts/catalogue/stage-media.mjs dist
 ```
 
-The static site is then in `frontend/dist`. The landing page is `website/index.html`.
+The static site is then in `frontend/dist`. On Vercel, set the project's Root Directory to `frontend`
+(settings are in `frontend/vercel.json`). The landing page is `website/index.html`.
 
 For a public server you need HTTPS and your own domain: see [docs/SELF_HOSTING.md](docs/SELF_HOSTING.md).
 

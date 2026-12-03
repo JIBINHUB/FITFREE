@@ -45,7 +45,7 @@ export function mixColor(a, b, p) {
 }
 
 // The accent as words on a light card: the accent darkened by 38 %, as before, while that reads at
-// 4.5:1 on the card's page and tiles; a lighter accent (the brand's #1677ff, a yellow, a pastel of
+// 4.5:1 on the card's page and tiles; a lighter accent (the brand's #e6fb5a, a yellow, a pastel of
 // the user's own) keeps going down its own hue until it does (lib/accent.js inkIn, 1.4.5).
 export function accTextOnLight(a) {
   const mixed = mixColor(a, '#000000', 0.62)
@@ -67,7 +67,7 @@ export function cardPalette(style, acc = BRAND.green) {
 // corners and these exact proportions: the logo is not ours to restyle per card.
 const MARK = [[-160, -106, 44, 212], [-116, -106, 96, 42], [-116, -20, 76, 42], [20, -106, 44, 212], [64, -106, 96, 42], [64, -20, 76, 42]]
 export const MARK_ASPECT = 320 / 212
-export const BRAND = { green: '#1677ff', ink: '#0c0e12', light: '#eef1f6', dark: '#12151b' }
+export const BRAND = { green: '#e6fb5a', ink: '#0c0e12', light: '#eef1f6', dark: '#12151b' }
 
 /** The logo mark, `h` high, its left edge at x, centred on y. */
 export function drawMark(ctx, x, y, h, color = BRAND.green) {

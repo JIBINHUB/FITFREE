@@ -1,25 +1,63 @@
-/* FIT FREE look: soft ice-blue and deep navy, frosted glass, pill controls, a blue gradient
-   for the main action, Inter for the interface and Instrument Serif italic for the wordmark.
-   Loaded after index.css and only restyles it. */
-@import '@fontsource-variable/inter';
-@import '@fontsource/instrument-serif/400-italic.css';
+/* FIT FREE look: light warm grey, large light headings, lime-yellow accent, frosted panels over
+   photos, white pills and a floating black tab bar. Loaded after index.css and only restyles it. */
+@import '@fontsource-variable/outfit';
 
-:root{--ff-font:'Inter Variable',Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
-  --ff-grad:linear-gradient(100deg,#1677ff,#16b4ff);--r:14px;--r-lg:20px;--r-xl:28px;--r-card:22px}
-:root:not([data-theme="light"]){--bg:#0b111c;--bg-el:#101827;--surface:#18212f;--surface-2:#232e40;--surface-3:#303d52;--surface-raised:#232e40}
-:root[data-theme="light"]{--bg:#e8f1fd;--bg-el:#f2f7ff;--surface:#ffffff;--surface-2:#e6eefb;--surface-3:#d8e4f6}
+:root{--ff-font:'Outfit Variable',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,system-ui,sans-serif;
+  --ff-lime:#e6fb5a;--ff-ink:#17181a;--r:16px;--r-lg:24px;--r-xl:30px;--r-card:26px}
+:root:not([data-theme="light"]){--bg:#111213;--bg-el:#18191b;--surface:#1f2022;--surface-2:#2b2c2f;--surface-3:#393a3e;--surface-raised:#2b2c2f}
+:root[data-theme="light"]{--bg:#e2e2e2;--bg-el:#ececec;--surface:#f4f4f4;--surface-2:#e8e8e8;--surface-3:#d6d6d6;--surface-raised:#ffffff;--label:#17181a}
 
-body{font-family:var(--ff-font);
-  background-image:radial-gradient(90% 50% at 100% 0,rgba(22,180,255,.20),transparent 70%),radial-gradient(80% 45% at 0 20%,rgba(22,119,255,.16),transparent 70%);
-  background-attachment:fixed}
-h1,h2,h3{letter-spacing:-.03em}
+body{font-family:var(--ff-font)}
+h1,h2,h3{letter-spacing:-.015em}
+.hdr h1{font-weight:400}
+.card{box-shadow:0 18px 40px -30px rgba(0,0,0,.45)}
+.btn,.btn.sm,.btn.xs,.chip{border-radius:999px}
 
-.card{border:1px solid rgba(255,255,255,.08);box-shadow:0 10px 30px -22px rgba(0,10,30,.6)}
-:root[data-theme="light"] .card{border-color:rgba(255,255,255,.9)}
-.btn{border-radius:999px}
-.btn.sm,.btn.xs{border-radius:999px}
-:root[data-accent="brand"] .btn.primary{background:var(--ff-grad);box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 10px 24px -12px rgba(22,119,255,.9)}
+.brand-lockup{font-family:var(--ff-font);font-weight:500;letter-spacing:-.02em}
+.brand-lockup-gym{font-weight:300}
+.brand-lockup .brand-lockup-gym{color:var(--label)}
+:root[data-theme="light"] .brand-lockup-mark{fill:var(--ff-ink)}
 
-.brand-lockup{font-family:var(--ff-font);font-weight:600}
-.brand-lockup-gym{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:0}
-.brand-lockup .brand-lockup-gym{color:#1677ff}
+/* Floating black tab bar with a lime circle on the current tab. */
+#tabbar{background:#1d1e20;border:0;border-radius:999px;left:12px;right:12px;bottom:calc(10px + var(--sab));width:auto;max-width:520px;margin-inline:auto;padding:8px;transform:none;box-shadow:0 20px 40px -18px rgba(0,0,0,.55)}
+:root[data-theme="light"] #tabbar{background:#1d1e20}
+#tabbar button,#tabbar button .icn{color:#f2f2f2}
+#tabbar button{min-height:54px;border-radius:999px;justify-content:center}
+#tabbar button.on,#tabbar button.on .icn{color:#17181a}
+#tabbar button.on{background:var(--ff-lime)}
+#tabbar button.start{margin-top:0}
+#tabbar button.start .cir{width:46px;height:46px;margin:0;box-shadow:none;background:#fff;color:#17181a}
+#tabbar button.start .cir .icn{color:#17181a}
+#tabbar button.start>span:not(.cir){display:none}
+
+/* Home: a large headline, white filter pills, then today as a photo card. */
+.ff-hero{margin-bottom:14px}
+.ff-headline{margin:4px 0 14px;font-size:2.4rem;font-weight:400;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
+.ff-filters{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.ff-filters button{flex:none;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:rgba(127,127,127,.16);color:var(--label);font:inherit;cursor:pointer}
+.ff-filters button.on{background:#fff;color:var(--ff-ink)}
+.ff-card{position:relative;overflow:hidden;min-height:340px;border-radius:30px;color:#fff;background:radial-gradient(60% 55% at 70% 28%,#d9d4cd,transparent 72%),linear-gradient(160deg,#c9c4bd,#8f8a83 55%,#4b4946)}
+.ff-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ff-card-mark{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);opacity:.35}
+.ff-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px}
+.ff-pill{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:var(--fs-footnote);background:rgba(40,40,40,.34);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.ff-pill.white{background:#fff;color:var(--ff-ink)}
+.ff-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 14px 14px 20px;border-radius:30px;background:rgba(50,48,44,.42);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+.ff-bottom>div{flex:1;min-width:0}
+.ff-bottom small{display:block;font-size:var(--fs-subhead);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ff-bottom h2{margin:0;color:#fff;font-size:1.9rem;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
+.ff-go{flex:none;display:grid;place-items:center;width:58px;height:58px;border:0;border-radius:50%;background:var(--ff-lime);color:var(--ff-ink);font-size:1.4rem;cursor:pointer}
+.ff-go .icn{transform:rotate(-45deg);--icon-stroke:2.2}
+.ff-go:active,.ff-filters button:active{transform:scale(var(--press-scale))}
+
+/* Rest and hold timer: a dark glass panel with a lime ring that follows the countdown. */
+#timer{border-radius:30px;overflow:hidden}
+#timer .bar{height:6px}
+#timer.rest .tclock{align-items:center;justify-content:center;width:92px;height:92px;border-radius:50%;
+  background:radial-gradient(closest-side,var(--surface-raised) 82%,transparent 84% 100%),conic-gradient(var(--ff-lime) calc(var(--rest-p,0) * 1turn),rgba(127,127,127,.28) 0)}
+#timer.rest .t{font-size:1.5rem;font-weight:400}
+#timer.rest .lbl{max-width:76px}
+
+/* The lifter mark beside the wordmark. */
+.brand-lockup .brand-lockup-mark{height:1.25em;width:1em;vertical-align:-.3em;color:var(--ff-lime)}
+:root[data-theme="light"] .brand-lockup .brand-lockup-mark{color:var(--ff-ink)}

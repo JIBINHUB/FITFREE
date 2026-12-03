@@ -5,10 +5,10 @@
 import { gettext } from 'i18n'
 
 // The brand's green as a fill (with its near-black on it), and a deeper shade of it as words on the
-// settings page's light background, where #1677ff itself is 1.5:1 (#0a56c4 is 5.2:1).
-const LIME = '#1677ff'
+// settings page's light background, where #e6fb5a itself is 1.5:1 (#566300 is 5.2:1).
+const LIME = '#e6fb5a'
 const ON_LIME = '#0C0E12'
-const LIME_TEXT = '#0a56c4'
+const LIME_TEXT = '#566300'
 const QUIET = '#6E6E73'
 
 AppSettingsPage({

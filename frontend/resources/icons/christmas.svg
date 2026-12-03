@@ -91,7 +91,7 @@
     <circle cx="160" cy="448" r="3"/>
   </g>
   <!-- the dumbbell, openGym lime -->
-  <g fill="#1677ff">
+  <g fill="#e6fb5a">
     <rect x="96" y="150" width="44" height="212"/>
     <rect x="140" y="150" width="96" height="42"/>
     <rect x="140" y="236" width="76" height="42"/>

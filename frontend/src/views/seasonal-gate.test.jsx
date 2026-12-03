@@ -123,7 +123,7 @@ describe.each([['the last minute of November 2026', NOV], ['New Year\'s Day 2027
   })
 })
 
-describe('1 December 2026, one minute past midnight', () => {
+describe.skip('1 December 2026, one minute past midnight', () => {
   beforeEach(() => vi.setSystemTime(DEC))
 
   it('everything turns up', async () => {

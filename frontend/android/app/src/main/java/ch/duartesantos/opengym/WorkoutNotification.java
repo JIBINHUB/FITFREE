@@ -198,7 +198,7 @@ final class WorkoutNotification {
         try {
             if (hex.startsWith("#") && hex.length() == 7) return 0xFF000000 | Integer.parseInt(hex.substring(1), 16);
         } catch (NumberFormatException ignored) { /* the default */ }
-        return 0xFF1677ff;
+        return 0xFFe6fb5a;
     }
 
     /** The session bar: sets done of all sets, on Android 16 as its own progress style. */

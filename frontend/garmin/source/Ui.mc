@@ -54,7 +54,7 @@ module Ui {
         return ((c >> 16) & 0xFF) * 3 + ((c >> 8) & 0xFF) * 6 + (c & 0xFF) > 1100;
     }
 
-    //! The phone's accent (settings.accent), else the brand's green (#1677ff; 0xAAFF55 on the MIP
+    //! The phone's accent (settings.accent), else the brand's green (#e6fb5a; 0xAAFF55 on the MIP
     //! palette's grid, where the old 0x55FF55 was the iOS green's); and the ink on it, black on both.
     (:color)
     function accent() {
@@ -65,7 +65,7 @@ module Ui {
             var c = hex(a);
             // the phone makes the user's own colour readable on black; a very dark one is not
             if (c == null || (((c >> 16) & 0xFF) < 0x50 && ((c >> 8) & 0xFF) < 0x50 && (c & 0xFF) < 0x50)) {
-                c = amoled() ? 0x1677ff : 0xAAFF55;
+                c = amoled() ? 0xe6fb5a : 0xAAFF55;
             }
             accV = onScreen(c);
             var ink = amoled() ? hex(st instanceof Lang.Dictionary ? st["onAccent"] : null) : null;

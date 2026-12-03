@@ -174,7 +174,7 @@ describe('the Garmin snapshot', () => {
       ],
     })
     const snapOf = active => ({ unit: 'kg', restSec: 90, now: 1761743000000, acked: Array.from({ length: 16 }, (_, k) => 'g17617429' + String(k).padStart(5, '0') + '-' + (123456 + k)), discarded: ['w-old'],
-      settings: { lang: 'en', accent: '#1677ff', onAccent: '#000000', crown: 'reps', effort: 'rir', autoHolds: true, forgotten: { askMin: 20 } },
+      settings: { lang: 'en', accent: '#e6fb5a', onAccent: '#000000', crown: 'reps', effort: 'rir', autoHolds: true, forgotten: { askMin: 20 } },
       streak: { weeks: 12, thisWeekDone: true }, active, ready: { today: { name: 'Circuit', routineIds: ['r'], entries: [] }, others: [{ name: 'Pull', routineIds: ['p'] }] } })
 
     for (const [label, exs] of [['the longest names', longest], ['ordinary names', usual]]) {

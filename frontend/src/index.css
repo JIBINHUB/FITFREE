@@ -140,15 +140,15 @@
   --on-acc:#ffffff;
 }
 
-/* The brand's own green, the logo's #1677ff (1.4.5, the default for a new profile). Far lighter than
+/* The brand's own green, the logo's #e6fb5a (1.4.5, the default for a new profile). Far lighter than
    the system colours, so everything filled with it carries the brand's near-black (#0c0e12, 12.8:1)
    and a switch's white knob gets its hairline ring. With this accent the status green (a done day,
    a tick, the green settings tiles) is the same green, so the screen shows one green, not two; a
    glyph on a green tile turns dark with it (--on-green, below). In the light theme the fill steps to
-   #1677ff, the next shade of the same lime, which still reads on white, and text takes #0a56c4
+   #e6fb5a, the next shade of the same lime, which still reads on white, and text takes #566300
    (4.6:1 on the page, 5.2:1 on a card). */
-:root[data-accent="brand"] { --acc:#1677ff; --acc-2:#0a5fd6; --on-acc:#fff; --acc-ink:#4da3ff }
-:root[data-theme="light"][data-accent="brand"] { --acc:#1677ff; --acc-2:#0a5fd6 }
+:root[data-accent="brand"] { --acc:#e6fb5a; --acc-2:#cfe53c; --on-acc:#0c0e12; --knob-ring:rgba(0,0,0,.28) }
+:root[data-theme="light"][data-accent="brand"] { --acc:#e6fb5a; --acc-2:#cfe53c }
 /* the other accents: Apple's system colours, so a recolour never looks off-system */
 :root[data-accent="lime"]  { --acc:var(--green);  --acc-2:#248a3d; --on-acc:#000 }
 :root[data-accent="sky"]   { --acc:var(--blue);   --acc-2:#0060df; --on-acc:#fff }
@@ -161,7 +161,7 @@
 /* --acc-ink in the light theme, per preset: 4.5:1 or better on both --bg (#f2f2f7) and white. A
    colour of the user's own gets its --acc-ink inline from lib/accent.js (inkIn), to the same 4.5:1
    in both themes (redesign 1.4.5, P12). */
-:root[data-theme="light"][data-accent="brand"] { --acc-ink:#0a56c4 }
+:root[data-theme="light"][data-accent="brand"] { --acc-ink:#566300 }
 :root[data-theme="light"][data-accent="lime"]  { --acc-ink:#1a7f37 }
 :root[data-theme="light"][data-accent="sky"]   { --acc-ink:#0062cc }
 :root[data-theme="light"][data-accent="orange"]{ --acc-ink:#a85200 }
@@ -178,7 +178,7 @@
    passes and matches the platform convention. */
 :root[data-theme="light"][data-accent="lime"],
 :root[data-theme="light"][data-accent="teal"]  { --on-acc:#000 }
-:root[data-theme="light"][data-accent="brand"] { --on-acc:#fff }
+:root[data-theme="light"][data-accent="brand"] { --on-acc:#0c0e12 }
 :root[data-theme="light"][data-accent="sky"],
 :root[data-theme="light"][data-accent="violet"],
 :root[data-theme="light"][data-accent="pink"],
@@ -4825,9 +4825,9 @@ button.wl-summary{width:100%;padding:0 0 10px;text-align:start;border-radius:var
 /* The FIT FREE logo (components/BrandLogo.jsx, assets/logo): brand colours whatever the accent, the
    type 700 with tight tracking, the mark 1.07em high with its middle 0.36em over the baseline. */
 .brand-lockup{display:inline-block;font-weight:700;letter-spacing:-.036em;line-height:1.1;white-space:nowrap;unicode-bidi:isolate;direction:ltr}
-.brand-lockup-mark{display:inline-block;height:1.07em;width:calc(1.07em * 320 / 212);vertical-align:-.175em;margin-inline-end:.2em;fill:#1677ff}
+.brand-lockup-mark{display:inline-block;height:1.07em;width:calc(1.07em * 320 / 212);vertical-align:-.175em;margin-inline-end:.2em;fill:#e6fb5a}
 .brand-lockup-open{color:#eef1f6}
-.brand-lockup-gym{color:#1677ff}
+.brand-lockup-gym{color:#e6fb5a}
 :root[data-theme="light"] .brand-lockup-open{color:#12151b}
 
 /* Add set / Warm-up / Remove: 44px tall, the leading glyph on the card's content edge; wrapped siblings share the same edge */

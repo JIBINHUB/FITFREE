@@ -29,10 +29,10 @@
     <!-- The accent laid over the theme at start and on every change (AccentTheme.java, #980):
          selection handles, the native caret and a native field's highlight. -->
     <style name="Accent.Brand" parent="">
-        <item name="colorAccent">#1677ff</item>
-        <item name="colorControlActivated">#1677ff</item>
-        <item name="android:colorAccent">#1677ff</item>
-        <item name="android:colorControlActivated">#1677ff</item>
+        <item name="colorAccent">#e6fb5a</item>
+        <item name="colorControlActivated">#e6fb5a</item>
+        <item name="android:colorAccent">#e6fb5a</item>
+        <item name="android:colorControlActivated">#e6fb5a</item>
         <item name="android:textColorHighlight">#66a3e635</item>
     </style>
     <style name="Accent.Lime" parent="">
