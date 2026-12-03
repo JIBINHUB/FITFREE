@@ -1,8 +1,5 @@
 {
   "devDependencies": {
     "js-yaml": "^4.1.0"
-  },
-  "scripts": {
-    "vercel-build": "cd frontend && npm ci --no-audit --no-fund && VITE_DEMO=1 npm run build && node ../scripts/catalogue/stage-media.mjs dist"
   }
 }
