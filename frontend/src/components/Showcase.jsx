@@ -3,13 +3,13 @@ import { t } from '../lib/i18n.js'
 import Icon from './Icon.jsx'
 
 const SHOTS = [
+  { img: 'dumbbells', name: 'Strength', preset: { cat: ['strength'] }, at: '50% 12%' },
   { img: 'squat', name: 'Legs', preset: { bp: 'upper legs' }, at: '50% 22%' },
   { img: 'row', name: 'Back', preset: { bp: 'back' }, at: '50% 15%' },
   { img: 'kettlebell', name: 'Shoulders', preset: { bp: 'shoulders' }, at: '50% 12%' },
   { img: 'arms', name: 'Arms', preset: { bp: 'upper arms' }, at: '50% 30%' },
   { img: 'core', name: 'Core', preset: { bp: 'waist' }, at: '50% 15%' },
   { img: 'power', name: 'Power', preset: { cat: ['plyometrics'] }, at: '50% 25%' },
-  { img: 'dumbbells', name: 'Strength', preset: { cat: ['strength'] }, at: '50% 12%' },
 ]
 
 export default function Showcase({ onOpen }) {

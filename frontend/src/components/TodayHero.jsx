@@ -26,8 +26,14 @@ export default function TodayHero({ header, action, onAction, onTab }) {
         <svg viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M290 6C130 6 10 138 10 300s120 294 280 294" /></svg>
         {goals.map(([name, go], i) => <button key={name} type="button" className={'g' + i} onClick={go}><i />{name}</button>)}
       </div>
-      <div className="ff-sky-copy">
+      {/* Depth: the headline sits on the sky, and the cut-out of her (same size and crop as the
+          photo) lies over it, so her raised arms pass in front of the words. */}
+      <div className="ff-sky-title">
         <h2>{t('Feel stronger.')}</h2>
+      </div>
+      <img className="ff-sky-photo ff-sky-cut" src="hero-stretch-cut.png" alt="" aria-hidden="true" />
+      <div className="ff-sky-fade" aria-hidden="true" />
+      <div className="ff-sky-copy">
         <button type="button" className="ff-cta" onClick={onAction}>{action}<span><Icon name="chevronRight" /></span></button>
         <div className="ff-opts">
           {opts.map(([icon, name, sub, to]) => <button key={to} type="button" onClick={() => onTab(to)}>

@@ -189,6 +189,56 @@ html{overflow-x:clip}
 .ff-sky-copy{bottom:40px}
 @media (min-width:900px){.ff-sky-copy{top:24%;width:min(380px,30vw)}}
 
+/* Phone hero: the photo stays clear above the type; shortcuts are one slim row that scrolls. */
+@media (max-width:899px){
+  .ff-sky{height:min(700px,86svh);border-radius:0 0 34px 34px}
+  .ff-sky-photo{object-position:50% 8%}
+  .ff-sky::after{background:linear-gradient(180deg,rgba(6,30,66,.5),transparent 22%,transparent 50%,rgba(6,22,46,.78) 80%,rgba(6,22,46,.9))}
+  .ff-sky::before{display:none}
+  .ff-sky-copy{left:0;right:0;bottom:22px}
+  .ff-sky-copy h2{margin:0 20px 16px;font-size:2.5rem;white-space:nowrap}
+  .ff-sky-copy .ff-cta{margin-inline-start:20px}
+  .ff-opts{display:flex;gap:8px;margin-top:16px;padding:0 20px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
+  .ff-opts::-webkit-scrollbar{display:none}
+  .ff-opts button{flex:none;display:flex;gap:8px;padding:10px 14px;border-radius:999px;scroll-snap-align:start}
+  .ff-opts svg{width:17px;height:17px}
+  .ff-opts b{font-size:.88rem}
+  .ff-opts small{display:none}
+  .ff-show{margin-top:26px}
+}
+
+/* Hero depth: sky photo, then the headline, then her cut-out on top; a fade into the page below. */
+.ff-sky-title{position:absolute;z-index:0;left:0;right:0;top:19%;padding:0 16px;text-align:center;pointer-events:none}
+.ff-sky-title h2{margin:0;color:var(--ff-lime);font-size:clamp(3.6rem,17vw,5rem);font-weight:300;line-height:.92;letter-spacing:-.045em}
+.ff-sky-photo.ff-sky-cut{z-index:1;pointer-events:none}
+.ff-sky-fade{position:absolute;left:0;right:0;bottom:0;height:24%;z-index:2;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
+.ff-sky-copy{z-index:3}
+.ff-sky>.hdr,.ff-arc{position:relative;z-index:3}
+.ff-arc{position:absolute}
+.ff-sky::before{display:none}
+@media (max-width:899px){
+  .ff-sky{border-radius:0;height:min(720px,88svh)}
+  .ff-sky::after{background:linear-gradient(180deg,rgba(6,30,66,.5),transparent 24%)}
+  .ff-sky-title{top:22%}
+  .ff-sky-title h2{font-size:min(4.7rem,20vw)}
+  /* The action sits low, where she fades into the page: she dissolves just above it. */
+  .ff-sky{height:min(740px,calc(100svh - 96px))}
+  .ff-sky-fade{height:38%;background:linear-gradient(transparent,var(--bg) 78%)}
+  .ff-sky-copy{bottom:14px;text-align:start}
+  .ff-sky-copy .ff-cta{margin-inline-start:20px;min-height:42px;gap:14px;padding:4px 4px 4px 16px;font-size:.9rem}
+  .ff-sky-copy .ff-cta span{width:34px;height:34px}
+  .ff-opts button{color:var(--ff-ink);background:rgba(255,255,255,.6);box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(0,0,0,.06)}
+  .ff-opts svg{color:var(--ff-ink)}
+  .ff-show{margin-top:14px}
+  .ff-sky-copy .ff-cta{margin-inline-start:20px}
+  .ff-opts{justify-content:flex-start}
+}
+@media (min-width:900px){
+  .ff-sky-title{top:15%}
+  .ff-sky-title h2{font-size:clamp(5rem,10.5vw,10rem);white-space:nowrap}
+  .ff-sky-copy{top:auto;bottom:22%;right:5%}
+}
+
 /* The welcome card leads with a picture; its text sits on a fading blur. */
 .card.ff-photo-card{position:relative;isolation:isolate;overflow:hidden;min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border-radius:28px;background:#2b2c2f;color:#fff}
 .ff-photo-card>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
