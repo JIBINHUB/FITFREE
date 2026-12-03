@@ -33,7 +33,8 @@ h1,h2,h3{letter-spacing:-.015em}
 /* Home: a large headline, white filter pills, then today as a photo card. */
 .ff-hero{margin-bottom:14px}
 .ff-headline{margin:4px 0 14px;font-size:2.4rem;font-weight:400;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.ff-filters{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto}
+.ff-filters{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+.ff-filters::-webkit-scrollbar{display:none}
 .ff-filters button{flex:none;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:rgba(127,127,127,.16);color:var(--label);font:inherit;cursor:pointer}
 .ff-filters button.on{background:#fff;color:var(--ff-ink)}
 .ff-card{position:relative;overflow:hidden;min-height:340px;border-radius:30px;color:#fff;background:radial-gradient(60% 55% at 70% 28%,#d9d4cd,transparent 72%),linear-gradient(160deg,#c9c4bd,#8f8a83 55%,#4b4946)}
