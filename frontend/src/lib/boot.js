@@ -12,17 +12,35 @@ export function bootWait(t, reduced) {
   return (REP_MS - ((t - REP_DELAY_MS) % REP_MS)) % REP_MS
 }
 
+// On the home page the boot screen also waits for the hero's pictures (index.html preloads them),
+// so the page appears whole instead of the photo popping in; never longer than HERO_MS. Nothing
+// to wait for (another page, pictures already there, the error screen) leaves straight away.
+const HERO_MS = 5000
+export function heroReady(ms = HERO_MS) {
+  const imgs = [...document.querySelectorAll('.ff-sky-photo')].filter(i => !i.complete)
+  if (!imgs.length) return null
+  const load = i => new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }) })
+  return Promise.race([Promise.all(imgs.map(load)), new Promise(r => setTimeout(r, ms))])
+}
+
 export function hideBoot(e) {
   const b = document.getElementById('boot')
   if (!b || b.dataset.leaving) return
   b.dataset.leaving = '1'
-  let wait = 0
-  if (!(e instanceof Event)) {
+  if (e instanceof Event) return leave(b, 0)
+  const go = () => {
+    let wait = 0
     try {
       const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
       wait = bootWait(Number(b.querySelector('.db')?.getAnimations?.()[0]?.currentTime), reduced)
     } catch { wait = 0 }
+    leave(b, wait)
   }
+  const hero = b.className === 'fail' ? null : heroReady()
+  if (hero) hero.then(go); else go()
+}
+
+function leave(b, wait) {
   setTimeout(() => {
     b.className = 'out'
     setTimeout(() => b.remove(), 260)

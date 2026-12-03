@@ -1,3 +1,4 @@
+import SiteCredit from '../components/SiteCredit.jsx'
 import BrandLogo from '../components/BrandLogo.jsx'
 import TrainerNotice from '../components/TrainerNotice.jsx'
 import { lookOnStart } from '../components/WhatsNew.jsx'
@@ -353,5 +354,6 @@ export default function Home() {
         <button type="button" className="ff-cta" onClick={() => nav('/library')}>{t('Browse exercises')}<span><Icon name="chevronRight" /></span></button></div>
     </div>
     <CustomizeLink page="home" />
+    <SiteCredit />
   </div>
 }
