@@ -1,0 +1,4 @@
+/* FIT FREE on the Apple Watch, fr: Info.plist. Written by ios/ci/watch-strings.mjs. */
+
+"NSHealthShareUsageDescription" = "FIT FREE affiche ton pouls pendant la séance et à côté de chaque série, et utilise ta date de naissance pour les zones cardiaques.";
+"NSHealthUpdateUsageDescription" = "FIT FREE enregistre tes séances dans Apple Santé si tu l’actives.";

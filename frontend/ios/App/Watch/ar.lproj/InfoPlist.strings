@@ -1,0 +1,4 @@
+/* FIT FREE on the Apple Watch, ar: Info.plist. Written by ios/ci/watch-strings.mjs. */
+
+"NSHealthShareUsageDescription" = "يعرض FIT FREE نبضك أثناء التمرين وبجانب كل مجموعة، ويستخدم تاريخ ميلادك لنطاقات النبض.";
+"NSHealthUpdateUsageDescription" = "يحفظ FIT FREE تمارينك في Apple صحتي إذا فعّلت ذلك.";

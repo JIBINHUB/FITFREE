@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512">
+  <!-- FIT FREE app icon "sky", written by scripts/app-icons.mjs (the glyph of resources/icon.svg). -->
+  <rect width="512" height="512" fill="#0a84ff"/>
+  <g fill="#ffffff">
+    <rect x="96" y="150" width="44" height="212"/>
+    <rect x="140" y="150" width="96" height="42"/>
+    <rect x="140" y="236" width="76" height="42"/>
+    <rect x="276" y="150" width="44" height="212"/>
+    <rect x="320" y="150" width="96" height="42"/>
+    <rect x="320" y="236" width="76" height="42"/>
+  </g>
+</svg>

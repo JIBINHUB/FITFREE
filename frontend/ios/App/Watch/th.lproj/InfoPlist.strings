@@ -1,0 +1,4 @@
+/* FIT FREE on the Apple Watch, th: Info.plist. Written by ios/ci/watch-strings.mjs. */
+
+"NSHealthShareUsageDescription" = "FIT FREE แสดงอัตราการเต้นของหัวใจระหว่างออกกำลังกายและข้างแต่ละเซ็ต และใช้วันเกิดของคุณสำหรับโซนหัวใจ";
+"NSHealthUpdateUsageDescription" = "FIT FREE บันทึกการฝึกลงใน Apple Health เมื่อคุณเปิดใช้";

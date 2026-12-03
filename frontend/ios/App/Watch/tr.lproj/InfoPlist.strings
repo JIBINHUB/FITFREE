@@ -1,0 +1,4 @@
+/* FIT FREE on the Apple Watch, tr: Info.plist. Written by ios/ci/watch-strings.mjs. */
+
+"NSHealthShareUsageDescription" = "FIT FREE antrenman sırasında ve her setin yanında nabzını gösterir, nabız bölgeleri için doğum tarihini kullanır.";
+"NSHealthUpdateUsageDescription" = "Açarsan FIT FREE antrenmanlarını Apple Sağlık’a kaydeder.";
