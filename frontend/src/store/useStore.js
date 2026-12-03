@@ -360,6 +360,7 @@ export function freshState() {
   s.accent = NEW_ACCENT
   // FIT FREE's look is the light grey one; Settings still offers dark.
   s.theme = 'light'
+  s.exerciseView = 'cards'
   return s
 }
 
@@ -2209,7 +2210,7 @@ export const useStore = create((set, get) => {
     async resetDemo() {
       const { buildDemoState } = await import('../lib/demoSeed.js')
       markOwed(false)
-      persist(Object.assign(clone(DEF), { accent: NEW_ACCENT }, buildDemoState(), { theme: 'light' }), false)
+      persist(Object.assign(clone(DEF), { accent: NEW_ACCENT }, buildDemoState(), { theme: 'light', exerciseView: 'cards' }), false)
       // The demo's photos and videos were only ever in this browser, and the reset takes them too.
       await mediaStore.clearAll().catch(() => {})
     },

@@ -81,6 +81,8 @@ export default function Library() {
   const similar = q.trim() && qLate === q && f.length <= shown
     ? similarExercises(allExercises(S).filter(e => (!bp || e.bp === bp) && (!profile || showAll || exAvailable(S, e))), q, f, f.length ? 12 : 30)
     : []
+  // One exercise put forward each day, until a search or filter narrows the list.
+  const spot = !narrowed && f.length ? f[Math.floor(Date.now() / 864e5) % f.length] : null
   const row = e => {
     const best = bestWeightFor(S, e.id)
     // The row is not a button: its name is, stretched over the row (.tap-main), with Add to my plan
@@ -110,6 +112,15 @@ export default function Library() {
         ? tn('{1} animated exercises + 1 of your own', '{1} animated exercises + {0} of your own', ownCount, EXDB.length)
         : t('{0} exercises with animations', EXDB.length)}</div>
     </div>
+    {spot && <button type="button" className="ff-spot" aria-haspopup="dialog" onClick={() => exerciseDetailSheet(spot)}>
+      <span className="ff-spot-text">
+        <span className="ff-spot-pill">{t('Today')}</span>
+        <span className={`ff-spot-name ${exerciseNameClass(spot)}`}>{exerciseNameFor(spot)}</span>
+        <span className="ff-spot-sub capitalize">{t(MUSCLE_NAME[spot.tg] || spot.tg || spot.bp)} · {t(spot.eq)}</span>
+        <span className="ff-spot-go"><Icon name="chevronRight" /></span>
+      </span>
+      <span className="ff-spot-media"><Thumb ex={spot} /></span>
+    </button>}
     <div className="search-row" data-tour="lib-search" style={{ marginBottom: 10 }}><div className={'search' + (narrowed ? ' has-count' : '') + (q ? ' has-clear' : '')}><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" /><path d="m21 21-4.3-4.3" /></svg>
       <input className="input" placeholder={t('Search…')} value={q} onChange={e => { setQ(e.target.value); setShown(40) }} />
       {narrowed && <span className="search-count" role="status" aria-label={exCount(f.length)}>{fmtNum(f.length)}</span>}
@@ -138,7 +149,7 @@ export default function Library() {
       {BODYPARTS.map(b => <button key={b} className={'chip' + (bp === b ? ' on ichip' : '')} aria-pressed={bp === b}
         onClick={() => { setBp(bp === b ? '' : b); setShown(40) }}>{t(b)}{bp === b && <Icon name="xmark" />}</button>)}
     </div>
-    <div className={'list' + (S.exerciseView === 'cards' ? ' ex-grid' : '')}>
+    <div className={'list ff-ex' + (S.exerciseView === 'cards' ? ' ex-grid' : '')}>
       <div className="item ex-new" data-tour="lib-new" {...tappable(() => customExSheet(null, ex => exerciseDetailSheet(ex), q.trim()))}>
         <div className="thumb thumb-x"><Icon name="plusCircle" /></div>
         <div className="grow"><div className="tt">{t('Create your own exercise')}</div><div className="ss">{t('name + body part, and a photo or video if you like')}</div></div><Icon name="plus" className="chev" />

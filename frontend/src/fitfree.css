@@ -62,3 +62,41 @@ h1,h2,h3{letter-spacing:-.015em}
 /* The lifter mark beside the wordmark. */
 .brand-lockup .brand-lockup-mark{height:1.25em;width:1em;vertical-align:-.3em;color:var(--ff-lime)}
 :root[data-theme="light"] .brand-lockup .brand-lockup-mark{color:var(--ff-ink)}
+
+/* Exercises: a large headline, a dark spotlight card, pill filters, then floating rows or tiles. */
+.hdr.lib-hdr h1{font-size:2.6rem;line-height:1.05;letter-spacing:-.025em}
+.ff-spot{display:flex;align-items:stretch;gap:12px;width:100%;margin:4px 0 14px;padding:10px;border:0;border-radius:30px;background:#1d1e20;color:#fff;font:inherit;text-align:start;cursor:pointer;box-shadow:0 22px 40px -26px rgba(0,0,0,.6)}
+.ff-spot-text{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:8px 0 4px 10px}
+.ff-spot-pill{padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.14);font-size:var(--fs-caption)}
+.ff-spot-name{font-size:1.45rem;font-weight:400;line-height:1.15;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ff-spot-name::first-letter{text-transform:uppercase}
+.ff-spot-sub{font-size:var(--fs-footnote);color:rgba(255,255,255,.66)}
+.ff-spot-go{display:grid;place-items:center;width:48px;height:48px;margin-top:auto;border-radius:50%;background:var(--ff-lime);color:var(--ff-ink);font-size:1.2rem}
+.ff-spot-media{flex:none;align-self:center;display:grid;place-items:center;width:148px;height:148px;border-radius:22px;background:#fff;overflow:hidden;color:var(--ff-ink)}
+.ff-spot-media>*{width:100%;height:100%;object-fit:contain;border-radius:0}
+.ff-spot:active{transform:scale(var(--press-scale-card))}
+
+.search-row .search .input,.search-row .ex-view-btn{border-radius:999px}
+.lib-filters .chip{min-height:44px;padding-inline:20px;background:var(--surface-raised)}
+.lib-filters .chip.on{background:#1d1e20;color:#fff}
+.lib-filters .chip.on .icn{color:var(--ff-lime)}
+.lib-hdr-btns .btn{min-height:40px;background:var(--surface-raised);color:var(--label)}
+
+/* Rows */
+.list.ff-ex .item{border-radius:26px;--r-card:26px}
+.list.ff-ex:not(.ex-grid) .item{min-height:92px;padding:10px 12px 10px 10px;gap:14px}
+.list.ff-ex:not(.ex-grid) .item .thumb{width:72px;height:72px;border-radius:18px}
+.list.ff-ex .item .tt::first-letter{text-transform:uppercase}
+.list.ff-ex .item .lib-add{width:42px;height:42px;background:var(--ff-lime);color:var(--ff-ink)}
+.list.ff-ex .ex-new{background:transparent;border:1.5px dashed rgba(127,127,127,.45);box-shadow:none}
+
+/* Tiles: the picture on white, the name on a dark label under it, a lime add button on top. */
+.list.ff-ex.ex-grid,#app .list.ff-ex.ex-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr))}
+.list.ff-ex.ex-grid .item:not(.ex-new){gap:0;padding:6px;overflow:hidden;background:#1d1e20;color:#fff}
+.list.ff-ex.ex-grid .item:not(.ex-new) .thumb{border-radius:21px;background:#fff;color:var(--ff-ink)}
+.list.ff-ex.ex-grid .item:not(.ex-new) .item-open{flex:1;justify-content:flex-start;padding:11px 9px 7px}
+.list.ff-ex.ex-grid .item:not(.ex-new) .ss{color:rgba(255,255,255,.62)}
+.list.ff-ex.ex-grid .item:not(.ex-new) .fav-star{color:var(--ff-lime)}
+.list.ff-ex.ex-grid .item .lib-add{position:absolute;top:14px;inset-inline-end:14px;z-index:2;box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}
+.list.ff-ex.ex-grid .item>.mk-not{top:64px;inset-inline-end:19px}
+.list.ff-ex.ex-grid .item>.tag{top:14px;inset-inline-start:14px}
