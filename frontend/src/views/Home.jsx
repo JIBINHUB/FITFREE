@@ -155,20 +155,16 @@ export default function Home() {
     ? [...loggedToday].sort((a, b) => (a.start || 0) - (b.start || 0)) : null
 
   return <div className="narrow">
-    <div className="hdr">
+    <TodayHero
+      header={<div className="hdr">
       <SeasonDeco spot="header-bats" />
       <div><h1>{user ? t('Hi {0}', user.name) : <BrandLogo size="1em" badge />}</h1><div className="sub">{today.toLocaleDateString(dateLocale(), { weekday: 'long', day: 'numeric', month: 'long' })}</div></div>
       <button className="iconbtn" data-tour="settings-gear" onClick={() => nav('/settings')} aria-label={trouble ? t('Settings') + ', ' + t('Connection problem') : t('Settings')}><Icon name="gear" />{trouble && <span className="tab-dot" aria-hidden="true" />}</button>
-    </div>
-    <TrainerNotice />
-
-    <TodayHero
-      title={S.active ? S.active.name : !S.routines.length ? t('Welcome!') : routine ? todayName : t('Rest day')}
-      routines={S.active || !routine ? [] : todayRoutines}
-      facts={[...(on('motivation') ? [t('{0} week streak', streak.current)] : []), tn('{0} workout total', '{0} workouts total', S.workouts.length)]}
+    </div>}
       action={S.active ? t('Resume') : doneToday ? t('Workout done') : !S.routines.length ? t('Load starter plan') : routine ? t('Start workout') : t('Choose a different workout')}
       onAction={S.active || doneToday || routine ? onToday : !S.routines.length ? starterPlanSheet : startPickerSheet}
       onTab={nav} />
+    <TrainerNotice />
 
     <div className="card">
       {/* A running programme (lib/programmes.js) wrote this week's plan: where it stands, one tap from its screen. */}
@@ -264,7 +260,8 @@ export default function Home() {
     {on('motivation') && <WrappedHomeCard S={S} />}
 
     {!S.routines.length && !S.active && (
-      <div className="card">
+      <div className="card ff-photo-card">
+        <img src="photos/arms.jpg" alt="" loading="lazy" decoding="async" />
         <CardHead icon="calendar" title={t('Welcome!')} sub={t('Set up your weekly routine to get going, or grab a ready-made starter plan.')} />
         <Button variant="primary" icon="clipboard" onClick={starterPlanSheet}>{t('Load starter plan')}</Button>
         <div style={{ height: 8 }} /><Button onClick={() => nav('/plan')}>{t('Build my own plan')}</Button>
@@ -350,6 +347,11 @@ export default function Home() {
       // Motivation off: no streak card, but the weekly sets line it carried keeps a card of its own.
       : S.homeMuscleSets === true && <div className="card wsets-solo"><WeeklySetsHomeLine S={S} onOpen={() => nav('/stats?section=lifts')} /></div> },
     ]} />
+    <div className="ff-band">
+      <img src="photos/power.jpg" alt="" loading="lazy" decoding="async" />
+      <div><h3>{t('Show up. Get stronger.')}</h3>
+        <button type="button" className="ff-cta" onClick={() => nav('/library')}>{t('Browse exercises')}<span><Icon name="chevronRight" /></span></button></div>
+    </div>
     <CustomizeLink page="home" />
   </div>
 }

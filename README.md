@@ -54,9 +54,5 @@ endorsed by the openGym project.
 
 ## Photos
 
-The home page photos in `frontend/public/` are from [Unsplash](https://unsplash.com/license), used under the
-Unsplash License: `hero.jpg` by [Edgar Chaparro](https://unsplash.com/photos/grayscale-photo-of-man-working-out-sHfo3WOgGTU),
-`strength.jpg` by [Tyler Raye](https://unsplash.com/photos/a-woman-lifting-a-barbell-in-a-gym-Xb1d-N04Quc),
-`cardio.jpg` by [sour moha](https://unsplash.com/photos/a-man-running-on-a-treadmill-in-a-gym-_cUZkx0wTyM),
-`mobility.jpg` by [Josh Duke](https://unsplash.com/photos/a-woman-is-doing-exercises-on-a-yoga-mat-_PInKGPLPCA).
+The pictures in `frontend/public/` (`hero-stretch.jpg` and `photos/`) were supplied by the site owner.
 They are not covered by this repository's AGPL license.

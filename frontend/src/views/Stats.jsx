@@ -1,3 +1,4 @@
+import PageBanner from '../components/PageBanner.jsx'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { scrollToTop } from '../lib/scroll-top.js'
 import { useNavigate } from 'react-router-dom'
@@ -935,6 +936,7 @@ export default function Stats() {
   </div>
 
   return <>
+    <PageBanner img="dumbbells" at="70% 14%" line={t('Progress you can see.')} />
     <div className="hdr"><SeasonDeco spot="stats-hdr" /><div><h1>{t('Stats')}</h1><div className="sub">{t('Progress & history')}</div></div>
       <div className="row" style={{ gap: 8 }}>
         <button className="iconbtn" onClick={reportSheet} aria-label={t('Performance report')} title={t('Performance report')}><Icon name="note" /></button>

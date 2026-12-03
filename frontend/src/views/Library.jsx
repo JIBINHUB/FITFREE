@@ -1,3 +1,4 @@
+import PageBanner from '../components/PageBanner.jsx'
 import { laddersSheet } from '../components/Ladders.jsx'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useUI } from '../store/useUI.js'
@@ -32,11 +33,11 @@ export default function Library() {
   // The server's community library (views/Community.jsx), where it has one.
   const community = useStore(s => libraryOn(s.config, s.user)) && isOn(S, 'community')
   const [q, setQ] = useState('')
-  const [bp, setBp] = useState('')
+  const [bp, setBp] = useState(() => libraryPreset().bp || '')
   // Several picks each (Discord): cables or dumbbells, strength or stretching.
   const [eq, setEq] = useState([])
   // The home page's photo cards open this page already narrowed to a kind of exercise.
-  const [cat, setCat] = useState(() => libraryPreset() || [])
+  const [cat, setCat] = useState(() => libraryPreset().cat || [])
   useEffect(clearLibraryPreset, [])
   const [showAll, setShowAll] = useState(false)   // ignore the active equipment profile for this session
   const [shown, setShown] = useState(40)
@@ -104,6 +105,7 @@ export default function Library() {
 
   return <>
     {/* in season, a string of lights or a few bats along the header (components/Seasonal.jsx) */}
+    <PageBanner img="squat" at="70% 18%" line={t('Find your next move.')} />
     <div className="hdr lib-hdr"><SeasonDeco spot="header-bats" /><div><h1>{t('Exercises')}</h1></div>
       <div className="row lib-hdr-btns" style={{ gap: 6 }}>
         {community && <Button size="sm" variant="tinted" icon="globe" onClick={() => nav('/community')}>{t('Community')}</Button>}

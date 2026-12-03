@@ -30,27 +30,6 @@ h1,h2,h3{letter-spacing:-.015em}
 #tabbar button.start .cir .icn{color:#17181a}
 #tabbar button.start>span:not(.cir){display:none}
 
-/* Home: a large headline, white filter pills, then today as a photo card. */
-.ff-hero{margin-bottom:14px}
-.ff-headline{margin:4px 0 14px;font-size:2.4rem;font-weight:400;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
-.ff-filters{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
-.ff-filters::-webkit-scrollbar{display:none}
-.ff-filters button{flex:none;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:rgba(127,127,127,.16);color:var(--label);font:inherit;cursor:pointer}
-.ff-filters button.on{background:#fff;color:var(--ff-ink)}
-.ff-card{position:relative;overflow:hidden;min-height:340px;border-radius:30px;color:#fff;background:radial-gradient(60% 55% at 70% 28%,#d9d4cd,transparent 72%),linear-gradient(160deg,#c9c4bd,#8f8a83 55%,#4b4946)}
-.ff-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
-.ff-card-mark{position:absolute;top:34%;left:50%;transform:translate(-50%,-50%);opacity:.35}
-.ff-top{position:absolute;top:14px;left:14px;right:14px;display:flex;justify-content:space-between;gap:8px}
-.ff-pill{display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:var(--fs-footnote);background:rgba(40,40,40,.34);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.ff-pill.white{background:#fff;color:var(--ff-ink)}
-.ff-bottom{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:12px;padding:14px 14px 14px 20px;border-radius:30px;background:rgba(50,48,44,.42);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
-.ff-bottom>div{flex:1;min-width:0}
-.ff-bottom small{display:block;font-size:var(--fs-subhead);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ff-bottom h2{margin:0;color:#fff;font-size:1.9rem;font-weight:400;line-height:1.1;overflow-wrap:anywhere}
-.ff-go{flex:none;display:grid;place-items:center;width:58px;height:58px;border:0;border-radius:50%;background:var(--ff-lime);color:var(--ff-ink);font-size:1.4rem;cursor:pointer}
-.ff-go .icn{transform:rotate(-45deg);--icon-stroke:2.2}
-.ff-go:active,.ff-filters button:active{transform:scale(var(--press-scale))}
-
 /* Rest and hold timer: a dark glass panel with a lime ring that follows the countdown. */
 #timer{border-radius:30px;overflow:hidden}
 #timer .bar{height:6px}
@@ -106,11 +85,6 @@ h1,h2,h3{letter-spacing:-.015em}
 .brand-lockup.ff-badge .brand-lockup-mark{box-sizing:content-box;height:.95em;width:.76em;margin-inline-end:.35em;padding:.24em .33em;border-radius:.45em;background:#1d1e20;vertical-align:0;color:var(--ff-lime)}
 :root[data-theme="light"] .brand-lockup.ff-badge .brand-lockup-mark{color:var(--ff-lime)}
 
-.ff-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
-.ff-kinds button{position:relative;overflow:hidden;aspect-ratio:4/5;padding:0;border:0;border-radius:22px;background:#2b2c2f;color:#fff;font:inherit;cursor:pointer}
-.ff-kinds img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ff-kinds span{position:absolute;left:6px;right:6px;bottom:6px;padding:8px 6px;border-radius:999px;font-size:var(--fs-footnote);background:rgba(40,40,40,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.ff-kinds button:active{transform:scale(var(--press-scale))}
 
 /* The year-in-review card: dark, the year set large behind, the logo's lifter instead of an emoji. */
 .card.wr-home{padding:20px;border-radius:30px;background:#1d1e20;color:#fff}
@@ -122,3 +96,122 @@ h1,h2,h3{letter-spacing:-.015em}
 .card.wr-home .lrow-i{width:46px;height:46px;border-radius:50%;background:var(--ff-lime);color:var(--ff-ink);font-size:1.5rem}
 .card.wr-home .wr-x{background:rgba(255,255,255,.12);color:#fff}
 .card.wr-home>.btn{position:relative;z-index:2;flex-direction:row-reverse;justify-content:space-between;min-height:56px;margin-top:16px;padding-inline:24px 20px}
+
+/* Home hero: a full-width sky photo under the header, one lime line, one action. */
+html{overflow-x:clip}
+.ff-hero{margin-bottom:18px}
+.ff-sky{position:relative;isolation:isolate;overflow:hidden;margin:calc(-1 * (var(--sat) + var(--conn) + 8px)) calc(50% - 50vw) 0;
+  height:max(620px,calc(100svh - 80px));color:#fff;background:linear-gradient(180deg,#3d70ac 6%,#8aaed6)}
+.ff-sky-photo{position:absolute;z-index:-2;top:64px;left:0;width:100%;height:calc(100% - 64px);object-fit:cover;object-position:center top;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 7%);mask-image:linear-gradient(180deg,transparent,#000 7%)}
+/* A light shade only: deeper sky at the top for the header, and under the type on a phone. */
+.ff-sky::after{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(6,30,66,.55),rgba(6,30,66,.12) 30%,transparent 55%,rgba(5,18,38,.82) 90%)}
+.ff-sky>.hdr{margin:0;padding:calc(var(--sat) + var(--conn) + 18px) 20px 0;align-items:center}
+.ff-sky>.hdr h1{color:#fff}
+.ff-sky>.hdr .sub{display:none}
+.ff-sky>.hdr .brand-lockup .brand-lockup-open{color:#fff}
+.ff-sky>.hdr .brand-lockup .brand-lockup-gym{color:var(--ff-lime)}
+.ff-sky>.hdr .brand-lockup .brand-lockup-mark{background:rgba(255,255,255,.12)}
+.ff-sky>.hdr .iconbtn{background:rgba(255,255,255,.14);color:#fff}
+.ff-sky button{font:inherit;cursor:pointer}
+.ff-sky button:active{transform:scale(var(--press-scale))}
+.ff-arc{display:none}
+/* The photo settles into the page instead of stopping at a hard edge. */
+.ff-sky::before{content:'';position:absolute;left:0;right:0;bottom:0;height:22%;z-index:-1;pointer-events:none;background:linear-gradient(transparent,var(--bg))}
+.ff-sky-copy{position:absolute;left:22px;right:22px;bottom:104px}
+.ff-sky-copy h2{margin:0 0 18px;color:var(--ff-lime);font-size:clamp(2.7rem,12vw,3.4rem);font-weight:300;line-height:1;letter-spacing:-.035em}
+.ff-cta{display:inline-flex;align-items:center;gap:28px;min-height:54px;padding:5px 5px 5px 22px;border:0;border-radius:999px;background:var(--ff-lime);color:var(--ff-ink);text-align:start}
+.ff-cta span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--ff-ink);color:var(--ff-lime)}
+
+@media (min-width:900px){
+  .ff-sky{margin-top:calc(-1 * (var(--conn) + 32px));height:clamp(620px,calc(100svh - 40px),940px)}
+  .ff-sky-photo{top:56px;left:50%;width:auto;height:calc(100% - 56px);aspect-ratio:1194/1600;transform:translateX(-50%);
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(180deg,transparent,#000 9%);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent),linear-gradient(180deg,transparent,#000 9%);mask-composite:intersect}
+  .ff-sky::after{background:linear-gradient(180deg,rgba(6,30,66,.55),rgba(6,30,66,.08) 34%,transparent)}
+  .ff-sky>.hdr{padding:30px 44px 0;align-items:flex-start}
+  .ff-arc{display:block;position:absolute;left:10%;top:19%;width:24%;max-width:290px;aspect-ratio:1/2;max-height:62%}
+  .ff-arc svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .ff-arc path{fill:none;stroke:rgba(255,255,255,.4);stroke-width:1;stroke-dasharray:2 7;vector-effect:non-scaling-stroke}
+  .ff-arc button{position:absolute;display:flex;align-items:center;gap:14px;padding:6px 0;border:0;background:none;color:#fff;white-space:nowrap}
+  .ff-arc i{width:10px;height:10px;border-radius:50%;background:var(--ff-lime);box-shadow:0 0 0 5px rgba(230,251,90,.18),0 0 16px var(--ff-lime)}
+  /* Points on the drawn curve (t = .6 of each half, and its middle), so each dot sits on the line. */
+  .ff-arc button{transform:translateY(-50%)}
+  .ff-arc .g0{top:21.08%;left:calc(20.83% - 5px)}
+  .ff-arc .g1{top:50%;left:calc(3.33% - 5px)}
+  .ff-arc .g2{top:78.92%;left:calc(20.83% - 5px)}
+  .ff-sky-copy{left:auto;right:5%;top:30%;bottom:auto;width:min(340px,27vw)}
+  .ff-sky-copy h2{font-size:clamp(3rem,5vw,4.6rem)}
+}
+
+/* Home gallery: tall pictures, a number and one word each. */
+.ff-show{margin-top:8px}
+.ff-show-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:0 2px 18px}
+.ff-show h3{margin:0;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:300;letter-spacing:-.035em}
+.ff-show-head p{margin:0;color:var(--label-2,#6b6c70);font-size:var(--fs-subhead)}
+.ff-show-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ff-show-grid button{position:relative;overflow:hidden;aspect-ratio:3/4;padding:0;border:0;border-radius:26px;background:#2b2c2f;color:#fff;font:inherit;cursor:pointer;isolation:isolate}
+.ff-show-grid button:first-child{grid-column:1/-1;aspect-ratio:4/5}
+.ff-show-grid img{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover;transition:transform .7s var(--ease)}
+.ff-show-grid button::after{content:'';position:absolute;inset:55% 0 0;z-index:-1;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.ff-show-grid span{position:absolute;left:14px;right:14px;bottom:14px;display:flex;align-items:center;gap:10px;font-size:1.05rem;letter-spacing:-.01em}
+.ff-show-grid small{color:var(--ff-lime);font-size:.72rem;font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.ff-show-grid b{display:grid;place-items:center;width:34px;height:34px;margin-inline-start:auto;border-radius:50%;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,color .3s}
+.ff-show-grid b svg{width:16px;height:16px}
+.ff-show-grid button:hover img{transform:scale(1.05)}
+.ff-show-grid button:hover b{background:var(--ff-lime);color:var(--ff-ink)}
+@media (min-width:900px){
+  .ff-show{width:min(1060px,92vw);margin-inline:calc(50% - min(530px,46vw))}
+  .ff-show-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .ff-show-grid button:first-child{grid-column:span 2;aspect-ratio:auto}
+  .ff-show-grid span{left:20px;right:18px;bottom:18px}
+}
+
+/* Page banners: the picture fills the card; a frosted blur fades in from the left under the line. No box, no edge. */
+.ff-banner{position:relative;isolation:isolate;overflow:hidden;height:210px;margin:6px 0 18px;border-radius:28px;background:#2b2c2f;color:#fff}
+.ff-banner img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:right top}
+.ff-banner::before{content:'';position:absolute;inset:0 30% 0 0;z-index:-1;pointer-events:none;
+  background:linear-gradient(90deg,rgba(18,19,21,.42),rgba(18,19,21,.12) 70%,transparent);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);
+  -webkit-mask-image:linear-gradient(90deg,#000 35%,transparent);mask-image:linear-gradient(90deg,#000 35%,transparent)}
+.ff-banner p{position:absolute;left:22px;bottom:20px;margin:0;max-width:9ch;font-size:1.65rem;font-weight:300;line-height:1.08;letter-spacing:-.025em;text-shadow:0 1px 14px rgba(0,0,0,.25)}
+@media (min-width:900px){.ff-banner{height:280px}.ff-banner::before{right:50%}.ff-banner p{left:32px;bottom:30px;font-size:2.4rem}}
+
+/* Hero shortcuts: four frosted tiles under the action. */
+.ff-opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:18px}
+.ff-opts button{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;padding:12px 14px;border:0;border-radius:18px;text-align:start;color:#fff;
+  background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.06));box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3);transition:background .25s}
+.ff-opts svg{grid-row:1/3;width:20px;height:20px;color:var(--ff-lime)}
+.ff-opts b{font-weight:500;font-size:.95rem}
+.ff-opts small{color:rgba(255,255,255,.68);font-size:.75rem}
+.ff-opts button:hover{background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.1))}
+.ff-sky-copy{bottom:40px}
+@media (min-width:900px){.ff-sky-copy{top:24%;width:min(380px,30vw)}}
+
+/* The welcome card leads with a picture; its text sits on a fading blur. */
+.card.ff-photo-card{position:relative;isolation:isolate;overflow:hidden;min-height:460px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px;border-radius:28px;background:#2b2c2f;color:#fff}
+.ff-photo-card>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.ff-photo-card::before{content:'';position:absolute;inset:48% 0 0;z-index:-1;pointer-events:none;background:linear-gradient(transparent,rgba(14,15,17,.55));
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(transparent,#000 45%);mask-image:linear-gradient(transparent,#000 45%)}
+.ff-photo-card .card-head-title{color:#fff;font-size:1.6rem;font-weight:300;letter-spacing:-.025em}
+.ff-photo-card .card-head-sub{color:rgba(255,255,255,.78);max-width:34ch}
+.ff-photo-card .card-head .lrow-i{display:none}
+.ff-photo-card .card-head{margin-bottom:16px}
+.ff-photo-card .btn:not(.primary){background:rgba(255,255,255,.16);color:#fff}
+
+/* Closing band: the picture rises out of the page colour, with one line and one action beside it. */
+.ff-band{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:flex-end;min-height:520px;margin:28px calc(50% - 50vw) 18px;color:var(--ff-ink);background:var(--bg)}
+.ff-band>img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:50% 18%;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 50%,transparent 82%);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 50%,transparent 82%)}
+.ff-band>div{width:min(1060px,92vw);margin:0 auto 34px}
+.ff-band h3{margin:0 0 18px;color:var(--ff-ink);font-size:clamp(2.4rem,7vw,4.4rem);font-weight:300;line-height:1;letter-spacing:-.035em;max-width:9ch}
+.ff-band .ff-cta{font:inherit;cursor:pointer;background:var(--ff-ink);color:#fff}
+.ff-band .ff-cta span{background:var(--ff-lime);color:var(--ff-ink)}
+@media (min-width:900px){
+  .ff-band{min-height:620px;align-items:center}
+  .ff-band>img{left:auto;width:min(58%,760px);object-position:50% 12%;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 40%),linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);-webkit-mask-composite:source-in;
+    mask-image:linear-gradient(90deg,transparent,#000 40%),linear-gradient(180deg,transparent,#000 16%,#000 84%,transparent);mask-composite:intersect}
+  .ff-band>div{margin-bottom:0}
+}

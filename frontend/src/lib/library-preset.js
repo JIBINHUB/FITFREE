@@ -1,5 +1,5 @@
-// A kind of exercise the next visit to the Exercises page starts narrowed to (the home page's photo cards).
-let cat = null
-export const presetLibrary = c => { cat = c }
-export const libraryPreset = () => cat
-export const clearLibraryPreset = () => { cat = null }
+// What the next visit to the Exercises page starts narrowed to ({ cat: [...] } or { bp }), set by the home page's pictures.
+let preset = null
+export const presetLibrary = p => { preset = p }
+export const libraryPreset = () => preset || {}
+export const clearLibraryPreset = () => { preset = null }

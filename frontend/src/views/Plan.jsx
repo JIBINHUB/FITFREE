@@ -1,3 +1,4 @@
+import PageBanner from '../components/PageBanner.jsx'
 import { useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useStore } from '../store/useStore.js'
@@ -181,6 +182,7 @@ export default function Plan() {
   const progChip = programmeChip(S)
 
   return <div className="narrow plan">
+    <PageBanner img="kettlebell" at="70% 14%" line={t('Your week, designed.')} />
     <div className="hdr">
       <SeasonDeco spot="header-bats" />
       <div><h1>{t('Plan')}</h1><div className="sub">{mode === 'rotation' ? t('Your routines in a loop') : t('Your weekly routine')}</div></div>

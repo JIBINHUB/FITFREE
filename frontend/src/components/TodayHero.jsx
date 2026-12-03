@@ -1,49 +1,41 @@
-// FIT FREE's home hero: a large headline, filter pills and today's session as a photo card with a
-// frosted label and a round lime button. A photo you have the right to use goes in public/hero.jpg;
-// without one the card shows a plain backdrop with the mark.
-import { useState } from 'react'
-import { t, tn } from '../lib/i18n.js'
+// FIT FREE's home hero: a full-width sky photo with the header on it, a dotted arc of three goals,
+// a short lime headline and the day's one action. Under it, the photo gallery (Showcase.jsx).
+import { t } from '../lib/i18n.js'
 import { presetLibrary } from '../lib/library-preset.js'
-import { exName } from '../lib/wrapped-cards.js'
-import { BrandMark } from './BrandLogo.jsx'
 import Icon from './Icon.jsx'
+import Showcase from './Showcase.jsx'
 
-// The photo cards under the hero, each opening the Exercises page narrowed to that kind.
-const KINDS = [
-  { img: 'strength.jpg', name: 'strength', cat: ['strength'] },
-  { img: 'cardio.jpg', name: 'cardio', cat: ['cardio'] },
-  { img: 'mobility.jpg', name: 'mobility', cat: ['mobility', 'stretching'] },
-]
-
-export default function TodayHero({ title, routines, facts, action, onAction, onTab }) {
-  const [photo, setPhoto] = useState(true)
-  const ex = routines.flatMap(r => r.ex || [])
-  const names = ex.slice(0, 3).map(e => exName(e.id)).join(' · ')
+export default function TodayHero({ header, action, onAction, onTab }) {
+  const toKind = preset => () => { presetLibrary(preset); onTab('/library') }
+  const goals = [
+    [t('Strength'), toKind({ cat: ['strength'] })],
+    [t('Mobility'), toKind({ cat: ['mobility', 'stretching'] })],
+    [t('Progress'), () => onTab('/stats')],
+  ]
+  const opts = [
+    ['dumbbell', t('Exercises'), t('5,600+ moves'), '/library'],
+    ['calendar', t('Plan'), t('Your week'), '/plan'],
+    ['trophy', t('Programmes'), t('Guided blocks'), '/plan/programmes'],
+    ['chart', t('Progress'), t('Stats & records'), '/stats'],
+  ]
   return <section className="ff-hero" aria-label={t('Today')}>
-    <h2 className="ff-headline">{action}</h2>
-    <div className="ff-filters">
-      <button type="button" className="on" aria-current="page">{t('Today')}</button>
-      <button type="button" onClick={() => onTab('/plan')}>{t('Plan')}</button>
-      <button type="button" onClick={() => onTab('/stats')}>{t('Stats')}</button>
-      <button type="button" onClick={() => onTab('/library')}>{t('Exercises')}</button>
-    </div>
-    <div className="ff-card">
-      <BrandMark height={110} color="#fff" className="ff-card-mark" />
-      {photo && <img src="hero.jpg" alt="" onError={() => setPhoto(false)} />}
-      <div className="ff-top">
-        <span className="ff-pill">{facts[0]}</span>
-        {ex.length > 0 && <span className="ff-pill white"><Icon name="clock" />{tn('{0} exercise', '{0} exercises', ex.length)}</span>}
+    <div className="ff-sky">
+      <img className="ff-sky-photo" src="hero-stretch.jpg" alt="" />
+      {header}
+      <div className="ff-arc">
+        <svg viewBox="0 0 300 600" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M290 6C130 6 10 138 10 300s120 294 280 294" /></svg>
+        {goals.map(([name, go], i) => <button key={name} type="button" className={'g' + i} onClick={go}><i />{name}</button>)}
       </div>
-      <div className="ff-bottom">
-        <div><small>{names || facts[facts.length - 1]}</small><h2>{title}</h2></div>
-        <button type="button" className="ff-go" onClick={onAction} aria-label={action}><Icon name="chevronRight" /></button>
+      <div className="ff-sky-copy">
+        <h2>{t('Feel stronger.')}</h2>
+        <button type="button" className="ff-cta" onClick={onAction}>{action}<span><Icon name="chevronRight" /></span></button>
+        <div className="ff-opts">
+          {opts.map(([icon, name, sub, to]) => <button key={to} type="button" onClick={() => onTab(to)}>
+            <Icon name={icon} /><b>{name}</b><small>{sub}</small>
+          </button>)}
+        </div>
       </div>
     </div>
-    <div className="ff-kinds">
-      {KINDS.map(k => <button key={k.name} type="button" onClick={() => { presetLibrary(k.cat); onTab('/library') }}>
-        <img src={k.img} alt="" loading="lazy" decoding="async" />
-        <span className="capitalize">{t(k.name)}</span>
-      </button>)}
-    </div>
+    <Showcase onOpen={preset => toKind(preset)()} />
   </section>
 }
