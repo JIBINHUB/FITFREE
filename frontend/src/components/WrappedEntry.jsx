@@ -21,11 +21,11 @@ export function WrappedHomeCard({ S }) {
   const update = useStore(s => s.update)
   const year = homeCardYear(S, wrappedNow())
   if (!year) return null
-  return <div className="card wr-home" data-wrapped-home>
-    <CardHead icon="sparkles" eyebrow={t('Your year in FIT FREE')} title={<EmojiText text={t('Your {0} in FIT FREE is ready 🎉', String(year))} />}
+  return <div className="card wr-home" data-wrapped-home data-year={year}>
+    <CardHead icon="lifter" eyebrow={t('Your year in FIT FREE')} title={<EmojiText text={t('Your {0} in FIT FREE is ready 🎉', String(year))} />}
       sub={t('Workouts, records and one very honest personality test. Tap to see your year.')}
       action={<button type="button" className="iconbtn wr-x" aria-label={t('Not now')} onClick={() => update(s => { s.wrapped = withYear(s, 'dismissed', year) })}><Icon name="xmark" /></button>} />
-    <Button variant="primary" icon="sparkles" onClick={() => openWrapped(year)}>{t('Show me my year')}</Button>
+    <Button variant="primary" icon="chevronRight" onClick={() => openWrapped(year)}>{t('Show me my year')}</Button>
   </div>
 }
 
