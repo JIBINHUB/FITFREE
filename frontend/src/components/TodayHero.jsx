@@ -3,9 +3,17 @@
 // without one the card shows a plain backdrop with the mark.
 import { useState } from 'react'
 import { t, tn } from '../lib/i18n.js'
+import { presetLibrary } from '../lib/library-preset.js'
 import { exName } from '../lib/wrapped-cards.js'
 import { BrandMark } from './BrandLogo.jsx'
 import Icon from './Icon.jsx'
+
+// The photo cards under the hero, each opening the Exercises page narrowed to that kind.
+const KINDS = [
+  { img: 'strength.jpg', name: 'strength', cat: ['strength'] },
+  { img: 'cardio.jpg', name: 'cardio', cat: ['cardio'] },
+  { img: 'mobility.jpg', name: 'mobility', cat: ['mobility', 'stretching'] },
+]
 
 export default function TodayHero({ title, routines, facts, action, onAction, onTab }) {
   const [photo, setPhoto] = useState(true)
@@ -30,6 +38,12 @@ export default function TodayHero({ title, routines, facts, action, onAction, on
         <div><small>{names || facts[facts.length - 1]}</small><h2>{title}</h2></div>
         <button type="button" className="ff-go" onClick={onAction} aria-label={action}><Icon name="chevronRight" /></button>
       </div>
+    </div>
+    <div className="ff-kinds">
+      {KINDS.map(k => <button key={k.name} type="button" onClick={() => { presetLibrary(k.cat); onTab('/library') }}>
+        <img src={k.img} alt="" loading="lazy" decoding="async" />
+        <span className="capitalize">{t(k.name)}</span>
+      </button>)}
     </div>
   </section>
 }

@@ -100,3 +100,14 @@ h1,h2,h3{letter-spacing:-.015em}
 .list.ff-ex.ex-grid .item .lib-add{position:absolute;top:14px;inset-inline-end:14px;z-index:2;box-shadow:0 8px 18px -8px rgba(0,0,0,.45)}
 .list.ff-ex.ex-grid .item>.mk-not{top:64px;inset-inline-end:19px}
 .list.ff-ex.ex-grid .item>.tag{top:14px;inset-inline-start:14px}
+
+/* The header logo: the lime lifter on a dark rounded badge, then the name. */
+.brand-lockup.ff-badge{display:inline-flex;align-items:center;white-space:pre}
+.brand-lockup.ff-badge .brand-lockup-mark{box-sizing:content-box;height:.95em;width:.76em;margin-inline-end:.35em;padding:.24em .33em;border-radius:.45em;background:#1d1e20;vertical-align:0;color:var(--ff-lime)}
+:root[data-theme="light"] .brand-lockup.ff-badge .brand-lockup-mark{color:var(--ff-lime)}
+
+.ff-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.ff-kinds button{position:relative;overflow:hidden;aspect-ratio:4/5;padding:0;border:0;border-radius:22px;background:#2b2c2f;color:#fff;font:inherit;cursor:pointer}
+.ff-kinds img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ff-kinds span{position:absolute;left:6px;right:6px;bottom:6px;padding:8px 6px;border-radius:999px;font-size:var(--fs-footnote);background:rgba(40,40,40,.42);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ff-kinds button:active{transform:scale(var(--press-scale))}

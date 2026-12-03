@@ -51,3 +51,12 @@ endorsed by the openGym project.
   other use needs your own licence from gymvisual.com.
 - The native phone and watch apps still use the original app identifiers. Give them your own before
   publishing them anywhere.
+
+## Photos
+
+The home page photos in `frontend/public/` are from [Unsplash](https://unsplash.com/license), used under the
+Unsplash License: `hero.jpg` by [Edgar Chaparro](https://unsplash.com/photos/grayscale-photo-of-man-working-out-sHfo3WOgGTU),
+`strength.jpg` by [Tyler Raye](https://unsplash.com/photos/a-woman-lifting-a-barbell-in-a-gym-Xb1d-N04Quc),
+`cardio.jpg` by [sour moha](https://unsplash.com/photos/a-man-running-on-a-treadmill-in-a-gym-_cUZkx0wTyM),
+`mobility.jpg` by [Josh Duke](https://unsplash.com/photos/a-woman-is-doing-exercises-on-a-yoga-mat-_PInKGPLPCA).
+They are not covered by this repository's AGPL license.

@@ -82,8 +82,11 @@
      page. Same dark and lime as the native splash. lib/boot.js takes it away the moment the
      app can draw, so it never adds a wait. -->
 <style>
-  #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;background:#0c0e12;transition:opacity .22s ease-out}
+  #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;row-gap:22px;background:#0c0e12;transition:opacity .22s ease-out}
   #boot.out{opacity:0;pointer-events:none}
+  #boot .word{order:1;font:500 34px/1 'Outfit Variable',-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;letter-spacing:.02em;color:#f4f5f2;white-space:nowrap;animation:boot-word .6s ease-out both}
+  #boot .word span{font-weight:300;color:#e6fb5a}
+  @keyframes boot-word{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
   #boot svg{width:96px;height:auto;overflow:visible;color:#e6fb5a}
   #boot .pose{opacity:0;transform-origin:50px 112px;animation:boot-pose 1.8s cubic-bezier(.3,.7,.4,1) infinite}
   #boot .p2{animation-delay:.6s}
@@ -95,11 +98,12 @@
   #boot.fail code{display:block;margin:14px 0 18px;padding:10px;border-radius:10px;background:#1a1d24;color:#a9b0bc;font-size:12px;text-align:left;word-break:break-word;-webkit-user-select:text;user-select:text}
   #boot.fail button{font:inherit;font-weight:600;color:#0c0e12;background:#e6fb5a;border:0;border-radius:12px;min-height:44px;padding:0 28px}
   @media (prefers-reduced-motion:reduce){
-    #boot .pose{animation:none}
+    #boot .pose,#boot .word{animation:none}
     #boot .p3{opacity:1}
   }
 </style>
 <div id="boot" aria-hidden="true">
+  <div class="word" dir="ltr">FIT <span>FREE</span></div>
   <svg viewBox="0 0 100 124">
     <g class="pose p1" fill="none" stroke="currentColor" stroke-width="12"><path d="M10 70H90"/><path d="M24 70C24 38 76 38 76 70"/><path d="M36 112V62C36 52 64 52 64 62V112"/><circle cx="50" cy="27" r="9" fill="currentColor" stroke="none"/></g>
     <g class="pose p2" fill="none" stroke="currentColor" stroke-width="12"><path d="M10 56H90"/><path d="M24 56C24 96 76 96 76 56"/><path d="M18 112C18 76 82 76 82 112"/><circle cx="50" cy="68" r="9" fill="currentColor" stroke="none"/></g>

@@ -2,6 +2,7 @@ import { laddersSheet } from '../components/Ladders.jsx'
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { useUI } from '../store/useUI.js'
 import { useNavigate } from 'react-router-dom'
+import { libraryPreset, clearLibraryPreset } from '../lib/library-preset.js'
 import { useStore } from '../store/useStore.js'
 import { searchWithBrands } from '../lib/brand-search.js'
 import { EXDB, BODYPARTS, allExercises, byCategories, byEquipment, togglePick, warmSearch, similarExercises } from '../lib/exercises.js'
@@ -34,7 +35,9 @@ export default function Library() {
   const [bp, setBp] = useState('')
   // Several picks each (Discord): cables or dumbbells, strength or stretching.
   const [eq, setEq] = useState([])
-  const [cat, setCat] = useState([])
+  // The home page's photo cards open this page already narrowed to a kind of exercise.
+  const [cat, setCat] = useState(() => libraryPreset() || [])
+  useEffect(clearLibraryPreset, [])
   const [showAll, setShowAll] = useState(false)   // ignore the active equipment profile for this session
   const [shown, setShown] = useState(40)
   const bpStrip = useRef(null)
