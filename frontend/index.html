@@ -82,41 +82,40 @@
      page. Same dark and lime as the native splash. lib/boot.js takes it away the moment the
      app can draw, so it never adds a wait. -->
 <style>
-  #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;row-gap:22px;background:#0c0e12;transition:opacity .22s ease-out}
-  #boot.out{opacity:0;pointer-events:none}
-  #boot .word{order:1;font:500 34px/1 'Outfit Variable',-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;letter-spacing:.02em;color:#f4f5f2;white-space:nowrap;animation:boot-word .6s ease-out both}
-  #boot .word span{font-weight:300;color:#e6fb5a}
-  @keyframes boot-word{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-  #boot .bar{order:2;position:relative;display:block;width:120px;height:3px;border-radius:3px;overflow:hidden;background:rgba(230,251,90,.16)}
-  #boot .bar::after{content:'';position:absolute;inset:0;width:40%;border-radius:3px;background:#e6fb5a;animation:boot-bar 1.1s cubic-bezier(.6,0,.4,1) infinite}
-  @keyframes boot-bar{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
-  #boot .by{order:3;margin-top:6px;font:400 13px/1 'Outfit Variable',-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:rgba(244,245,242,.55)}
-  #boot .by b{font-weight:500;color:#e6fb5a}
-  #boot svg{width:96px;height:auto;overflow:visible;color:#e6fb5a}
-  #boot .pose{opacity:0;transform-origin:50px 112px;animation:boot-pose 1.8s cubic-bezier(.3,.7,.4,1) infinite}
-  #boot .p2{animation-delay:.6s}
-  #boot .p3{animation-delay:1.2s}
-  @keyframes boot-pose{0%{opacity:0;transform:scale(.82,.7)}8%{opacity:1;transform:scale(1.05,1.08)}16%,31%{opacity:1;transform:none}36%,100%{opacity:0}}
+  #boot{position:fixed;inset:0;z-index:2147483000;display:grid;place-content:center;justify-items:center;row-gap:22px;background:radial-gradient(60% 45% at 50% 46%,#16191f,#0c0e12);transition:opacity .5s ease,transform .5s ease}
+  #boot.out{opacity:0;transform:scale(1.03);pointer-events:none}
+  /* A quiet, premium start: the mark draws itself, glows once, the name sharpens in letter by
+     letter, and the studio credit settles last. The glow keeps breathing while the app loads. */
+  #boot .word{order:1;display:flex;font:500 34px/1 'Outfit Variable',-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;letter-spacing:-.02em;color:#f4f5f2;white-space:nowrap}
+  #boot .word i{font-style:normal;opacity:0;filter:blur(8px);animation:boot-in .9s cubic-bezier(.2,.7,.2,1) forwards}
+  #boot .word .g{color:#e6fb5a;font-weight:300}
+  #boot .word i:nth-child(1){animation-delay:.9s}#boot .word i:nth-child(2){animation-delay:.96s}#boot .word i:nth-child(3){animation-delay:1.02s}
+  #boot .word i:nth-child(4){animation-delay:1.14s}#boot .word i:nth-child(5){animation-delay:1.2s}#boot .word i:nth-child(6){animation-delay:1.26s}#boot .word i:nth-child(7){animation-delay:1.32s}#boot .word i:nth-child(8){animation-delay:1.38s}
+  @keyframes boot-in{to{opacity:1;filter:none}}
+  #boot svg{width:88px;height:auto;overflow:visible;color:#e6fb5a;animation:boot-glow 2.8s ease-in-out 1.4s infinite}
+  #boot svg path{stroke-dasharray:1;stroke-dashoffset:1;animation:boot-draw 1.1s cubic-bezier(.65,0,.35,1) forwards}
+  #boot svg path:nth-child(2){animation-delay:.18s}#boot svg path:nth-child(3){animation-delay:.36s}
+  #boot svg circle{opacity:0;transform-origin:50px 35px;transform:scale(.4);animation:boot-dot .6s cubic-bezier(.3,1.5,.5,1) .85s forwards}
+  @keyframes boot-draw{to{stroke-dashoffset:0}}
+  @keyframes boot-dot{to{opacity:1;transform:none}}
+  @keyframes boot-glow{0%,100%{filter:drop-shadow(0 0 0 rgba(230,251,90,0))}50%{filter:drop-shadow(0 0 18px rgba(230,251,90,.45))}}
   #boot.fail{place-items:center;padding:24px}
   #boot.fail div{max-width:340px;font:15px/1.4 -apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#e6e8ec;text-align:center}
   #boot.fail .h{font-size:19px;font-weight:600;margin:0 0 8px}
   #boot.fail code{display:block;margin:14px 0 18px;padding:10px;border-radius:10px;background:#1a1d24;color:#a9b0bc;font-size:12px;text-align:left;word-break:break-word;-webkit-user-select:text;user-select:text}
   #boot.fail button{font:inherit;font-weight:600;color:#0c0e12;background:#e6fb5a;border:0;border-radius:12px;min-height:44px;padding:0 28px}
   @media (prefers-reduced-motion:reduce){
-    #boot .pose,#boot .word,#boot .bar::after{animation:none}
-    #boot .p3{opacity:1}
+    #boot *{animation:none!important}
+    #boot .word i,#boot svg circle{opacity:1;filter:none;transform:none}
+    #boot svg path{stroke-dashoffset:0}
   }
 </style>
 <link rel="preload" as="image" href="hero-stretch.jpg" fetchpriority="high">
 <link rel="preload" as="image" href="hero-stretch-cut.png" fetchpriority="high">
 <div id="boot" aria-hidden="true">
-  <div class="word" dir="ltr">FIT <span>FREE</span></div>
-  <i class="bar"></i>
-  <div class="by">by <b>Leaf Creationism</b></div>
+  <div class="word" dir="ltr"><i>F</i><i>I</i><i>T</i><i>&nbsp;</i><i class="g">f</i><i class="g">r</i><i class="g">e</i><i class="g">e</i></div>
   <svg viewBox="0 0 100 124">
-    <g class="pose p1" fill="none" stroke="currentColor" stroke-width="12"><path d="M10 70H90"/><path d="M24 70C24 38 76 38 76 70"/><path d="M36 112V62C36 52 64 52 64 62V112"/><circle cx="50" cy="27" r="9" fill="currentColor" stroke="none"/></g>
-    <g class="pose p2" fill="none" stroke="currentColor" stroke-width="12"><path d="M10 56H90"/><path d="M24 56C24 96 76 96 76 56"/><path d="M18 112C18 76 82 76 82 112"/><circle cx="50" cy="68" r="9" fill="currentColor" stroke="none"/></g>
-    <g class="pose p3" fill="none" stroke="currentColor" stroke-width="12"><path d="M10 18H90"/><path d="M24 18C24 66 76 66 76 18"/><path d="M28 112C28 66 72 66 72 112"/><circle cx="50" cy="35" r="9" fill="currentColor" stroke="none"/></g>
+    <g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round"><path pathLength="1" d="M10 18H90"/><path pathLength="1" d="M24 18C24 66 76 66 76 18"/><path pathLength="1" d="M28 112C28 66 72 66 72 112"/><circle cx="50" cy="35" r="9" fill="currentColor" stroke="none"/></g>
   </svg>
 </div>
 <div id="root"></div>

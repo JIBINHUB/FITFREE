@@ -16,6 +16,9 @@ export function bootWait(t, reduced) {
 // so the page appears whole instead of the photo popping in; never longer than HERO_MS. Nothing
 // to wait for (another page, pictures already there, the error screen) leaves straight away.
 const HERO_MS = 5000
+// The loading animation (index.html) needs about 2.3 s to draw the mark and bring the name in;
+// a fast load still lets it finish once instead of cutting it off halfway.
+const SHOW_MS = 2400
 export function heroReady(ms = HERO_MS) {
   const imgs = [...document.querySelectorAll('.ff-sky-photo')].filter(i => !i.complete)
   if (!imgs.length) return null
@@ -34,6 +37,7 @@ export function hideBoot(e) {
       const reduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
       wait = bootWait(Number(b.querySelector('.db')?.getAnimations?.()[0]?.currentTime), reduced)
     } catch { wait = 0 }
+    if (b.className !== 'fail') wait = Math.max(wait, SHOW_MS - (performance?.now?.() ?? SHOW_MS))
     leave(b, wait)
   }
   const hero = b.className === 'fail' ? null : heroReady()
@@ -43,7 +47,7 @@ export function hideBoot(e) {
 function leave(b, wait) {
   setTimeout(() => {
     b.className = 'out'
-    setTimeout(() => b.remove(), 260)
+    setTimeout(() => b.remove(), 520)
   }, wait)
 }
 

@@ -16,12 +16,12 @@ export function BrandMark({ height = 24, color = '#e6fb5a', className, style }) 
   )
 }
 
-/** The lockup at `size` px type: mark, a gap, "Fit Free". */
+/** The lockup at `size` px type: mark, a gap, "FIT free". */
 export default function BrandLogo({ size = 34, as: Tag = 'span', badge = false, className = '', style }) {
   return (
     <Tag className={('brand-lockup ' + (badge ? 'ff-badge ' : '') + className).trim()} dir="ltr" style={{ fontSize: size, ...style }}>
       <svg className="brand-lockup-mark" viewBox="10 12 80 100" aria-hidden="true" focusable="false">{SHAPE}</svg>
-      <span className="brand-lockup-open">Fit </span><span className="brand-lockup-gym">Free</span>
+      <span className="brand-lockup-open">FIT </span><span className="brand-lockup-gym">free</span>
     </Tag>
   )
 }
